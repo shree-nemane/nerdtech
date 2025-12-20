@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -230,38 +229,59 @@ const Home: React.FC = () => {
       {/* 7. FAQ */}
       <section className="py-24 md:py-48 px-6 md:px-8">
         <div className="max-w-3xl mx-auto">
-          <MaskedText as="h2" className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-20 md:mb-32 text-center">
+          <MaskedText
+            as="h2"
+            className="text-4xl md:text-7xl font-black uppercase tracking-tighter mb-20 md:mb-32 text-center"
+          >
             Common <span className="text-[#2196F3]">Queries</span>
           </MaskedText>
 
           <div className="space-y-4 md:space-y-6">
-            {faqs.map((f, i) => (
-              <div key={i} className="border border-white/10 rounded-2xl md:rounded-3xl overflow-hidden bg-white/[0.01]">
-                <button
-                  onClick={() => setActiveFaq(activeFaq === i ? null : i)}
-                  className="w-full p-6 md:p-10 text-left flex justify-between items-center group transition-colors"
+            {faqs.map((f, i) => {
+              const isOpen = activeFaq === i
+
+              return (
+                <div
+                  key={i}
+                  className="border border-white/10 rounded-2xl md:rounded-3xl bg-white/[0.01]"
                 >
-                  <MaskedText as="span" className="font-black uppercase tracking-widest text-[10px] md:text-sm group-hover:text-[#2196F3] transition-colors">{f.q}</MaskedText>
-                  <span className={`text-[#2196F3] text-2xl md:text-3xl font-light transition-transform duration-500 ${activeFaq === i ? 'rotate-45' : ''}`}>+</span>
-                </button>
-                <AnimatePresence>
-                  {activeFaq === i && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                      className="px-6 md:px-10 pb-6 md:pb-10 text-white/40 text-xs md:text-sm leading-relaxed max-w-2xl"
+                  <button
+                    onClick={() => setActiveFaq(isOpen ? null : i)}
+                    className="w-full p-6 md:p-10 text-left flex justify-between items-center group"
+                  >
+                    <MaskedText
+                      as="span"
+                      className="font-black uppercase tracking-widest text-[10px] md:text-sm group-hover:text-[#2196F3] transition-colors"
                     >
-                      {f.a}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            ))}
+                      {f.q}
+                    </MaskedText>
+
+                    <span
+                      className={`text-[#2196F3] text-2xl md:text-3xl font-light transition-transform duration-300 ${isOpen ? "rotate-45" : ""
+                        }`}
+                    >
+                      +
+                    </span>
+                  </button>
+
+                  {/* CONTENT */}
+                  <div
+                    className={`grid transition-all duration-300 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-6 md:px-10 pb-6 md:pb-10 text-white/40 text-xs md:text-sm leading-relaxed max-w-2xl">
+                        {f.a}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
+
 
       {/* FOOTER */}
       <section className="py-24 md:py-48 px-6 md:px-8 border-t border-white/5 text-center">

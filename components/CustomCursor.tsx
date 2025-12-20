@@ -3,11 +3,31 @@ import { motion, useSpring } from 'framer-motion';
 
 const CustomCursor: React.FC = () => {
   const [isHovering, setIsHovering] = useState(false);
+  const [enabled, setEnabled] = useState(false);
 
   const cursorX = useSpring(0, { damping: 20, stiffness: 250 });
   const cursorY = useSpring(0, { damping: 20, stiffness: 250 });
 
   useEffect(() => {
+    const evaluate = () => {
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+      const isDesktopWidth = window.innerWidth >= 1280;
+
+      setEnabled(isFinePointer && isDesktopWidth);
+    };
+
+    // Run immediately
+    evaluate();
+
+    // Re-run on DevTools / orientation / resize changes
+    window.addEventListener('resize', evaluate);
+
+    return () => window.removeEventListener('resize', evaluate);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
+
     const moveCursor = (e: MouseEvent) => {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
@@ -18,13 +38,16 @@ const CustomCursor: React.FC = () => {
 
     window.addEventListener('mousemove', moveCursor);
     return () => window.removeEventListener('mousemove', moveCursor);
-  }, [cursorX, cursorY]);
+  }, [enabled, cursorX, cursorY]);
+
+  // ⛔ HARD STOP
+  if (!enabled) return null;
 
   return (
     <>
       {/* NORMAL CURSOR */}
       <motion.div
-        className="fixed top-0 left-0 w-8 h-8 pointer-events-none z-[10000] rounded-full border border-blue-500"
+        className="custom-cursor fixed top-0 left-0 w-8 h-8 pointer-events-none z-[10000] rounded-full border border-blue-500"
         style={{
           x: cursorX,
           y: cursorY,
@@ -34,9 +57,9 @@ const CustomCursor: React.FC = () => {
         }}
       />
 
-      {/* HOVER CURSOR (BLENDED) */}
+      {/* HOVER CURSOR */}
       <motion.div
-        className="fixed top-0 left-0 w-8 h-8 pointer-events-none z-[10001] rounded-full flex items-center justify-center"
+        className="custom-cursor fixed top-0 left-0 w-8 h-8 pointer-events-none z-[10001] rounded-full flex items-center justify-center"
         style={{
           x: cursorX,
           y: cursorY,
@@ -46,9 +69,7 @@ const CustomCursor: React.FC = () => {
           backgroundColor: '#F5F5F5',
           opacity: isHovering ? 1 : 0,
         }}
-        animate={{
-          scale: isHovering ? 3 : 1,
-        }}
+        animate={{ scale: isHovering ? 3 : 1 }}
         transition={{ type: 'spring', damping: 15, stiffness: 200 }}
       >
         <div className="w-1 h-1 bg-black rounded-full" />

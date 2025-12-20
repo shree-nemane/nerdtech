@@ -14,8 +14,8 @@ const CaseStudy: React.FC = () => {
 
   const revealVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       y: 0,
       transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] }
     },
@@ -25,7 +25,7 @@ const CaseStudy: React.FC = () => {
 
   return (
     <div className="bg-[#000000] min-h-screen text-[#FFFFFF] selection:bg-[#2196F3] selection:text-white">
-      
+
       {/* SECTION A: HERO */}
       <section className="relative h-[80vh] md:h-[90vh] flex flex-col items-center justify-center px-6 md:px-8 text-center overflow-hidden">
         <motion.div
@@ -37,26 +37,26 @@ const CaseStudy: React.FC = () => {
           <img src={project.heroImage} className="w-full h-full object-cover grayscale" alt="" />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/80 to-black" />
-        
+
         <div className="relative z-10 max-w-7xl w-full">
-          <MaskedText 
-            priority 
-            as="h1" 
+          <MaskedText
+            priority
+            as="h1"
             duration={1.5}
             className="text-[10vw] md:text-[8vw] font-black uppercase tracking-tighter leading-tight md:leading-[0.85] mb-8 md:mb-12"
           >
             {project.title}
           </MaskedText>
           <div className="flex flex-col items-center gap-4 md:gap-6">
-            <MaskedText 
-              priority 
-              delay={0.5} 
-              as="p" 
+            <MaskedText
+              priority
+              delay={0.5}
+              as="p"
               className="text-[10px] md:text-sm font-black text-[#2196F3] uppercase tracking-[0.1em] md:tracking-[0.8em] max-w-[90vw] md:max-w-3xl mx-auto leading-relaxed"
             >
               {project.resultHeadline}
             </MaskedText>
-            <motion.div 
+            <motion.div
               initial={{ width: 0 }}
               animate={{ width: 60 }}
               transition={{ delay: 1, duration: 1 }}
@@ -65,7 +65,7 @@ const CaseStudy: React.FC = () => {
           </div>
         </div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.8, duration: 1 }}
@@ -83,7 +83,7 @@ const CaseStudy: React.FC = () => {
       </section>
 
       <div className="max-w-7xl mx-auto px-6 md:px-16 pb-24 md:pb-48">
-        
+
         {/* SECTION B: PROJECT INTRO & SPECS */}
         <section className="py-24 md:py-40 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 border-b border-white/5">
           <div className="lg:col-span-8">
@@ -97,7 +97,7 @@ const CaseStudy: React.FC = () => {
               {project.challenge}
             </MaskedText>
           </div>
-          <motion.div 
+          <motion.div
             variants={revealVariants}
             initial="hidden"
             whileInView="visible"
@@ -125,7 +125,7 @@ const CaseStudy: React.FC = () => {
           <MaskedText as="span" className="text-[#2196F3] font-black uppercase tracking-[0.4em] md:tracking-[0.5em] text-[8px] md:text-[10px] mb-12 md:mb-24 block font-mono-industrial">
             [ 02 / {isBranding ? 'VISUAL STRATEGY' : 'THE ARCHITECTURE'} ]
           </MaskedText>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-32">
             {/* Left Column: Logic/Foundations */}
             <div className="space-y-12 md:space-y-20">
@@ -140,8 +140,8 @@ const CaseStudy: React.FC = () => {
               </MaskedText>
               <ul className="space-y-8 md:space-y-12">
                 {(isBranding ? project.brandingDetails : project.engineeringDetails)?.map((detail, i) => (
-                  <motion.li 
-                    key={i} 
+                  <motion.li
+                    key={i}
                     variants={revealVariants}
                     initial="hidden"
                     whileInView="visible"
@@ -169,16 +169,16 @@ const CaseStudy: React.FC = () => {
               </MaskedText>
               <ul className="space-y-8 md:space-y-12">
                 {(isBranding ? [
-                    "High-resolution asset export protocols",
-                    "Consistency across all touchpoints",
-                    "Emotional connection through color"
-                  ] : [
-                    "Consistent visual language",
-                    "Engagement-led UI patterns",
-                    "Impact-focused storytelling"
-                  ]).map((detail, i) => (
-                  <motion.li 
-                    key={i} 
+                  "High-resolution asset export protocols",
+                  "Consistency across all touchpoints",
+                  "Emotional connection through color"
+                ] : [
+                  "Consistent visual language",
+                  "Engagement-led UI patterns",
+                  "Impact-focused storytelling"
+                ]).map((detail, i) => (
+                  <motion.li
+                    key={i}
                     variants={revealVariants}
                     initial="hidden"
                     whileInView="visible"
@@ -209,26 +209,26 @@ const CaseStudy: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {/* Color Palette Display */}
-              <motion.div 
+              <motion.div
                 variants={revealVariants}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
                 className="bg-white/5 p-8 md:p-12 rounded-[1.5rem] md:rounded-[2rem] border border-white/10 flex flex-col justify-between"
               >
-                 <div>
-                    <h4 className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-white/30 mb-6 md:mb-8 font-mono-industrial">01_COLOR_PALETTE</h4>
-                    <div className="flex gap-4">
-                      <div className="w-12 h-12 rounded-full bg-[#2196F3] shadow-[0_0_20px_rgba(33,150,243,0.4)]" />
-                      <div className="w-12 h-12 rounded-full bg-white/90" />
-                      <div className="w-12 h-12 rounded-full bg-[#111111] border border-white/10" />
-                    </div>
-                 </div>
-                 <p className="mt-8 text-[11px] md:text-xs text-white/40 leading-relaxed italic">A palette curated for deep contrast and premium digital presence.</p>
+                <div>
+                  <h4 className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-white/30 mb-6 md:mb-8 font-mono-industrial">01_COLOR_PALETTE</h4>
+                  <div className="flex gap-4">
+                    <div className="w-12 h-12 rounded-full bg-[#2196F3] shadow-[0_0_20px_rgba(33,150,243,0.4)]" />
+                    <div className="w-12 h-12 rounded-full bg-white/90" />
+                    <div className="w-12 h-12 rounded-full bg-[#111111] border border-white/10" />
+                  </div>
+                </div>
+                <p className="mt-8 text-[11px] md:text-xs text-white/40 leading-relaxed italic">A palette curated for deep contrast and premium digital presence.</p>
               </motion.div>
 
               {/* Logo Archetype Display */}
-              <motion.div 
+              <motion.div
                 variants={revealVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -236,47 +236,53 @@ const CaseStudy: React.FC = () => {
                 transition={{ delay: 0.2 }}
                 className="lg:col-span-2 bg-white/5 p-8 md:p-12 rounded-[1.5rem] md:rounded-[2rem] border border-white/10"
               >
-                 <h4 className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-white/30 mb-8 md:mb-12 font-mono-industrial">02_LOGO_ARCHETYPE</h4>
-                 <div className="flex flex-col md:flex-row items-center justify-around gap-8 md:gap-12">
-                    <div className="text-center opacity-20 scale-75 grayscale">
-                      <div className="w-24 h-24 md:w-32 md:h-32 flex items-center justify-center border border-white/10 rounded-full">
-                        <span className="font-black text-xl italic tracking-tighter">Old</span>
-                      </div>
+                <h4 className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-white/30 mb-8 md:mb-12 font-mono-industrial">02_LOGO_ARCHETYPE</h4>
+                <div className="flex flex-col md:flex-row items-center justify-around gap-8 md:gap-12">
+                  <div className="text-center opacity-20 scale-75 grayscale">
+                    <div className="w-24 h-24 md:w-32 md:h-32 flex items-center justify-center border border-white/10 rounded-full">
+                      <span className="font-black text-xl italic tracking-tighter">Old</span>
                     </div>
-                    <div className="w-12 h-[1px] bg-white/10 hidden md:block" />
-                    <div className="text-center">
-                      <div className="w-40 h-40 md:w-56 md:h-56 flex items-center justify-center border border-[#2196F3]/30 rounded-[2.5rem] md:rounded-[3.5rem] bg-white/[0.02] shadow-[0_0_50px_rgba(33,150,243,0.1)]">
-                        <span className="font-black text-4xl md:text-5xl uppercase tracking-tighter text-[#2196F3]">{project.title.substring(0, 2)}</span>
-                      </div>
-                      <span className="block mt-6 text-[8px] uppercase tracking-widest text-[#2196F3]/60 font-black">Final Signature</span>
+                  </div>
+                  <div className="w-12 h-[1px] bg-white/10 hidden md:block" />
+                  <div className="text-center">
+                    <div className="w-40 h-40 md:w-56 md:h-56 flex items-center justify-center border border-[#2196F3]/30 rounded-[2.5rem] md:rounded-[3.5rem] bg-white/[0.02] shadow-[0_0_50px_rgba(33,150,243,0.1)]">
+                      <span className="font-black text-4xl md:text-5xl uppercase tracking-tighter text-[#2196F3]">{project.title.substring(0, 2)}</span>
                     </div>
-                 </div>
+                    <span className="block mt-6 text-[8px] uppercase tracking-widest text-[#2196F3]/60 font-black">Final Signature</span>
+                  </div>
+                </div>
               </motion.div>
 
               {/* Typography / Assets */}
-              <motion.div 
+              <motion.div
                 variants={revealVariants}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
                 className="md:col-span-2 lg:col-span-3 bg-white/5 p-8 md:p-12 rounded-[2rem] md:rounded-[2.5rem] border border-white/10"
               >
-                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    <div>
-                      <h4 className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-white/30 mb-8 font-mono-industrial">03_TYPOGRAPHY_SPECIMEN</h4>
-                      <p className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-4">{project.title}</p>
-                      <p className="text-[10px] md:text-xs font-mono-industrial text-[#2196F3] tracking-widest leading-loose">
-                        ABCDEFGHIJKLMNOPQRSTUVWXYZ<br className="hidden md:block" />
-                        abcdefghijklmnopqrstuvwxyz<br className="hidden md:block" />
-                        0123456789 / @#$%^&*
-                      </p>
-                    </div>
-                    <div className="flex flex-col justify-center">
-                      <p className="text-white/40 text-[12px] md:text-sm leading-relaxed max-w-md">
-                        The typographic choice emphasizes {isBranding ? 'architectural structure and clarity' : 'technical precision and modernism'}, providing a timeless foundation for the brand.
-                      </p>
-                    </div>
-                 </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                  <div>
+                    <h4 className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-white/30 mb-8 font-mono-industrial">03_TYPOGRAPHY_SPECIMEN</h4>
+                    <p className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-4">{project.title}</p>
+                    <p className="font-mono-industrial text-[#2196F3] tracking-widest leading-relaxed
+                      text-[9px] sm:text-[10px] md:text-xs
+                      break-all sm:break-normal
+                    ">
+                      ABCDEFGHIJKLMNOPQRSTUVWXYZ <br />
+                      <span className="hidden sm:inline"> </span>
+                      abcdefghijklmnopqrstuvwxyz <br />
+                      <span className="hidden sm:inline"> </span>
+                      0123456789 / @#$%^&*
+                    </p>
+
+                  </div>
+                  <div className="flex flex-col justify-center">
+                    <p className="text-white/40 text-[12px] md:text-sm leading-relaxed max-w-md">
+                      The typographic choice emphasizes {isBranding ? 'architectural structure and clarity' : 'technical precision and modernism'}, providing a timeless foundation for the brand.
+                    </p>
+                  </div>
+                </div>
               </motion.div>
             </div>
           </section>
@@ -292,10 +298,10 @@ const CaseStudy: React.FC = () => {
               High-Fidelity <br />Execution.
             </MaskedText>
           </div>
-          
+
           <div className="space-y-24 md:space-y-48">
             {project.gallery.map((img, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 variants={revealVariants}
                 initial="hidden"
@@ -304,18 +310,18 @@ const CaseStudy: React.FC = () => {
                 className="group relative"
               >
                 <div className="aspect-[16/9] md:aspect-[21/9] overflow-hidden rounded-[2rem] md:rounded-[4rem] bg-white/[0.02] border border-white/10 mb-8 md:mb-16 shadow-[0_0_100px_-30px_rgba(33,150,243,0.1)]">
-                  <img 
-                    src={img} 
-                    className="w-full h-full object-cover grayscale md:group-hover:grayscale-0 transition-all duration-[2s] md:group-hover:scale-105" 
-                    alt={project.galleryCaptions[i]} 
+                  <img
+                    src={img}
+                    className="w-full h-full object-cover grayscale md:group-hover:grayscale-0 transition-all duration-[2s] md:group-hover:scale-105"
+                    alt={project.galleryCaptions[i]}
                   />
                 </div>
                 <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12 px-4 md:px-12">
-                    <div className="hidden md:block w-32 h-[1px] bg-white/10" />
-                    <MaskedText as="p" className="text-white/40 text-[8px] md:text-[10px] font-black uppercase tracking-[0.4em] md:tracking-[0.6em] text-center max-w-xl font-mono-industrial">
-                        {project.galleryCaptions[i]}
-                    </MaskedText>
-                    <div className="hidden md:block w-32 h-[1px] bg-white/10" />
+                  <div className="hidden md:block w-32 h-[1px] bg-white/10" />
+                  <MaskedText as="p" className="text-white/40 text-[8px] md:text-[10px] font-black uppercase tracking-[0.4em] md:tracking-[0.6em] text-center max-w-xl font-mono-industrial">
+                    {project.galleryCaptions[i]}
+                  </MaskedText>
+                  <div className="hidden md:block w-32 h-[1px] bg-white/10" />
                 </div>
               </motion.div>
             ))}
@@ -326,8 +332,8 @@ const CaseStudy: React.FC = () => {
         <section className="py-24 md:py-40 border-t border-white/5">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 mb-32 md:mb-56">
             {project.stats.map((stat, i) => (
-              <motion.div 
-                key={i} 
+              <motion.div
+                key={i}
                 variants={revealVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -369,16 +375,16 @@ const CaseStudy: React.FC = () => {
         <section className="pt-24 md:pt-40 flex flex-col items-center gap-16 md:gap-24 border-t border-white/5">
           <div className="text-center space-y-6 md:space-y-8">
             <span className="text-white/20 text-[8px] md:text-[10px] uppercase font-black tracking-[0.6em] md:tracking-[0.8em] block font-mono-industrial">NEXT_OBJECTIVE</span>
-            <Link 
-              to={`/projects/${projects[(projectIndex + 1) % projects.length].slug}`} 
+            <Link
+              to={`/projects/${projects[(projectIndex + 1) % projects.length].slug}`}
               className="text-4xl md:text-[10vw] font-black uppercase tracking-tighter hover:text-[#2196F3] transition-all duration-700 hover:scale-105 inline-block leading-none"
             >
               {projects[(projectIndex + 1) % projects.length].title} →
             </Link>
           </div>
-          
-          <Link 
-            to="/projects" 
+
+          <Link
+            to="/projects"
             className="group flex items-center gap-4 md:gap-6 text-white/30 hover:text-[#2196F3] uppercase tracking-[0.4em] md:tracking-[0.6em] font-black text-[8px] md:text-[10px] transition-colors font-mono-industrial"
           >
             <div className="w-8 md:w-12 h-[1px] bg-white/10 group-hover:w-16 md:group-hover:w-20 group-hover:bg-[#2196F3] transition-all" />

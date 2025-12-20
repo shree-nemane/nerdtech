@@ -83,6 +83,7 @@ const Navbar: React.FC = () => {
                 >
                   <Link
                     to={link.path}
+                    onClick={() => setIsMobileMenuOpen(false)}
                     className={`text-4xl font-black uppercase tracking-tighter transition-colors ${
                       location.pathname === link.path ? 'text-[#2196F3]' : 'text-white/40 hover:text-white'
                     }`}
